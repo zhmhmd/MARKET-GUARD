@@ -3,6 +3,8 @@ from sqlalchemy.orm import relationship
 from database import Base
 from datetime import datetime
 
+from models import auth, wallet
+
 
 class SellerProfile(Base):
     __tablename__ = "seller_profiles"
@@ -23,5 +25,5 @@ class SellerProfile(Base):
     is_active = Column(Boolean, default=True, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
-    user = relationship("User", back_populates="seller_profile")
-    bank_account = relationship("SellerBankAccount", back_populates="seller", uselist=False, cascade="all, delete-orphan")
+    user = relationship('User', back_populates="seller_profile")
+    bank_account = relationship('SellerBankAccount', back_populates="seller", uselist=False, cascade="all, delete-orphan")

@@ -17,6 +17,18 @@ class Wallet(Base):
 
     user = relationship("User", back_populates="wallet")
 
+    ledger_entries = relationship(
+    "LedgerEntry",
+    back_populates="wallet",
+    cascade="all, delete-orphan"
+    )
+
+    payouts = relationship(
+        "Payout",
+        back_populates="wallet",
+        cascade="all, delete-orphan"
+    )
+
     
 class LedgerEntryType(str, Enum):
     CREDIT = "credit"

@@ -4,7 +4,7 @@ from database import Base
 from datetime import datetime
 
 
-class Shippment(Base):
+class Shipment(Base):
     __tablename__ = "shipments"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -18,6 +18,11 @@ class Shippment(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
     order = relationship("Order", back_populates="shipment")
+    events = relationship(
+    "ShipmentEvent",
+    back_populates="shipment",
+    cascade="all, delete-orphan"
+    )
 
 
 class ShipmentEvent(Base):
@@ -30,4 +35,4 @@ class ShipmentEvent(Base):
     location = Column(String, nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow, nullable=False)
 
-    shipment = relationship(Shippment, back_populates="events")
+    shipment = relationship(Shipment, back_populates="events")

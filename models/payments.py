@@ -18,6 +18,11 @@ class Payment(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
     order = relationship("Order", back_populates="payment")
+    refund = relationship(
+        "Refund",
+        back_populates="payment",
+        uselist=False
+    )
 
 
 class Refund(Base):

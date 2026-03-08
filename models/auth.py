@@ -4,6 +4,8 @@ from database import Base
 from enum import Enum
 from datetime import datetime
 
+from models import seller
+
 
 class UserStatus(str, Enum):
     active = "active"
@@ -29,7 +31,8 @@ class User(Base):
 
     user_roles = relationship("UserRole", back_populates="user", cascade="all, delete-orphan")
     sessions = relationship("UserSession", back_populates="user", cascade="all, delete-orphan")
-    seller_profile = relationship("SellerProfile", back_populates="user", uselist=False, cascade="all, delete-orphan")
+    seller_profile = relationship('SellerProfile', back_populates="user", uselist=False, cascade="all, delete-orphan")
+    wallet = relationship("Wallet", back_populates="user", uselist=False)
 
 
 class RoleName(str, Enum):

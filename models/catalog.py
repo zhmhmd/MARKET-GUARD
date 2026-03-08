@@ -30,6 +30,17 @@ class Product(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     category = relationship(Category, back_populates="products")
+    images = relationship(
+    "ProductImage",
+    back_populates="product",
+    cascade="all, delete-orphan"
+    )
+
+    variants = relationship(
+        "ProductVariant",
+        back_populates="product",
+        cascade="all, delete-orphan"
+    )
 
 
 class ProductImage(Base):
@@ -57,6 +68,12 @@ class ProductVariant(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     product = relationship(Product, back_populates="variants")
+    inventory = relationship(
+    "Inventory",
+    back_populates="product_variant",
+    uselist=False,
+    cascade="all, delete-orphan"
+    )
 
 
 class Inventory(Base):
@@ -68,6 +85,11 @@ class Inventory(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
     product_variant = relationship(ProductVariant, back_populates="inventory")
+    movements = relationship(
+    "InventoryMovement",
+    back_populates="inventory",
+    cascade="all, delete-orphan"
+    )
 
 
 class InventoryMovement(Base):

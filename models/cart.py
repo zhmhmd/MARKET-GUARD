@@ -18,13 +18,6 @@ class Cart(Base):
     items = relationship("CartItem", back_populates="cart", cascade="all, delete-orphan")
 
 
-class CartItemQuantity(str, Enum):
-    One = "one"
-    Two = "two"
-    Three = "three"
-    Four = "four"
-    Five = "five"
-
 
 class CartItem(Base):
     __tablename__ = "cart_items"
@@ -33,7 +26,7 @@ class CartItem(Base):
     cart_id = Column(Integer, ForeignKey("carts.id", ondelete="CASCADE"), nullable=False)
     product_id = Column(Integer, ForeignKey("products.id", ondelete="CASCADE"), nullable=False)
 
-    quantity = Column(SQLEnum(CartItemQuantity), default=CartItemQuantity.One, nullable=False)
+    quantity = Column(Integer, default=1)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 

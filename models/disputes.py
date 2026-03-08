@@ -24,6 +24,11 @@ class Dispute(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
     order = relationship("Order", back_populates="dispute")
+    messages = relationship(
+        "DisputeMessage",
+        back_populates="dispute",
+        cascade="all, delete-orphan"
+    )
 
 
 class DisputeMessageSender(str, Enum):
